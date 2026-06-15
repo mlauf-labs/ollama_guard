@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test --configuration Release --no-build --verbosity normal
+
+      - name: Publish single-file exe
+        # Uses the repo's own packaging script: builds OllamaGuard.exe and copies
+        # setup.ps1 alongside it (the in-app "Set up firewall" button needs it next to the exe).
+        run: pwsh -ExecutionPolicy Bypass -File scripts/publish.ps1
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OllamaGuard-win-x64
+          path: |
+            publish/OllamaGuard.exe
+            publish/setup.ps1
+          if-no-files-found: error
