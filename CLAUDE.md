@@ -108,7 +108,7 @@ a `develop → main` PR; tagging `vX.Y.Z` on `main` triggers a GitHub Release (s
 
 ## CI / Releases
 
-- **CI** (`.github/workflows/ci.yml`) runs on push/PR to `main` (`windows-latest`):
+- **CI** (`.github/workflows/ci.yml`) runs on push/PR to `main` and `develop` (`windows-latest`):
   restore → build (Release) → test → single-file publish → upload `OllamaGuard.exe` + `setup.ps1`.
 - **Release** (`.github/workflows/release.yml`) runs on a `v*` tag: publishes the exe + `setup.ps1`
   to a GitHub Release with auto-generated notes.
